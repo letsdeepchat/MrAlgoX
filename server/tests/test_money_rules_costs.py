@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
 
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from mralgox.costs import option_exercise, option_fill
+from mralgox.costs import option_fill, option_settlement
 from mralgox.money import fmt, paise
 from mralgox.rules import EventCalendar, Rule, RuleBook, RuleError
 
@@ -94,5 +93,11 @@ def test_a_second_fill_of_one_order_pays_no_second_brokerage(rules: RuleBook) ->
     assert c.brokerage == 0
 
 
-def test_exercise_is_taxed_on_intrinsic_value(rules: RuleBook) -> None:
-    assert option_exercise(rules, date(2027, 1, 5), paise("10000")).total == int(Decimal("1500"))
+def test_a_bought_option_exercised_pays_tax_and_brokerage(rules: RuleBook) -> None:
+    c = option_settlement(rules, date(2027, 1, 5), "BUY", paise("10000"))
+    assert (c.stt, c.brokerage, c.gst, c.total) == (1_500, 2_000, 360, 3_860)
+
+
+def test_worthless_and_assigned_options_still_pay_brokerage(rules: RuleBook) -> None:
+    assert option_settlement(rules, date(2027, 1, 5), "BUY", 0).total == 2_360
+    assert option_settlement(rules, date(2027, 1, 5), "SELL", paise("10000")).total == 2_360

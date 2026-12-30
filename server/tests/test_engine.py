@@ -234,8 +234,10 @@ def test_expiry_missed_while_stopped_blocks_until_settled(rig: Rig) -> None:
     rig.engine.tick(morning, {})
     assert rig.only.phase is Phase.UNRESOLVED
     assert "unresolved_settlement" in rig.engine.blockers()
+    before = rig.only.costs
     rig.engine.settle_at(rig.only.proposal.id, SPOT, morning)
     s = rig.only
+    assert s.costs - before == 4 * 2_360  # brokerage and GST on each expired leg
     assert s.done and s.flat and s.net == s.credit_received - s.costs  # all four legs expire worthless
 
 

@@ -1,6 +1,6 @@
 """Read-only market data from Upstox.
 
-Upstox allows personal storage and paper trading on this data; Zerodha's terms do not (docs/decisions/0003).
+Upstox allows personal storage and paper trading on this data. Angel One's terms are unconfirmed (decision 8).
 The Analytics Token cannot place orders, and this client can only send GET requests to four data paths.
 """
 

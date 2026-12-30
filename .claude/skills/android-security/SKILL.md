@@ -22,7 +22,7 @@ Run from the repository root.
 
 ```
 cd android && ./gradlew lintShadowDebug
-unzip -p android/app/build/outputs/apk/shadow/release/*.apk | strings | grep -iE 'api_secret|access_token|upstox|kite'
+unzip -p android/app/build/outputs/apk/shadow/release/*.apk | strings | grep -iE 'api_secret|access_token|upstox|angel|smartapi'
 ```
 
 ## Pass check

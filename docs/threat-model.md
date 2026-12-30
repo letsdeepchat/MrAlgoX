@@ -14,6 +14,7 @@ before the Phase 5 gate.
 | The clock is wrong | Quotes from the future block entries | NTP monitoring | `test_bad_data_rejects` |
 | A crash loses or repeats a position | State is rebuilt from the journal | Broker reconciliation before the first signal | `test_restart_mid_position_continues_exactly` |
 | Someone edits the results | Each entry is chained to the last by hash | Latest hash copied off the server daily | `test_a_damaged_journal_is_refused` |
+| The broker session can place orders, even when used only for data | No Angel One session exists | The holder signs in daily; order paths sit behind the live switch | A data client cannot reach an order path |
 | A stolen or cloned phone approves a trade | No approvals exist | Signature over exact legs, limits, expiry and a one-time number; device revocation | Replayed, altered and expired approvals all fail |
 | Traffic is intercepted | Cleartext is blocked in the app; the server uses HTTPS | Certificate pinning with a backup pin | Connection to a wrong certificate fails |
 | A dependency is compromised | Locked versions with hashes; CI audits them | Same | CI audit |

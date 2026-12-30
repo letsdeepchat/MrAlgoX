@@ -12,7 +12,7 @@ from dataclasses import asdict
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from mralgox.costs import Costs, option_exercise, option_fill
+from mralgox.costs import option_fill, option_settlement
 from mralgox.journal import Entry, Journal
 from mralgox.market import IST, Calendar, Chain, Contract, Level, Side
 from mralgox.risk import Account, RiskGate, RiskPass
@@ -463,7 +463,7 @@ class Engine:
             if not quantity:
                 continue
             value = quantity * intrinsic(leg.contract, level)
-            costs = option_exercise(self.rules, s.proposal.expiry, value) if leg.side == "BUY" else Costs()
+            costs = option_settlement(self.rules, s.proposal.expiry, leg.side, value)
             legs.append({"leg": i, "cash": leg.sign * value, "costs": costs.total})
         self._emit(now, "settled", id=structure_id, level=level, legs=legs)
         self._phase(s, now, Phase.CLOSED, "expired")

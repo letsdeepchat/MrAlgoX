@@ -1,6 +1,6 @@
 # 0003: Live data comes from Upstox, orders later go through Zerodha
 
-Date: 2026-12-31
+Date: 2026-12-31. The Zerodha part is replaced by [0008](0008-angel-one-for-orders.md).
 
 | | Upstox | Zerodha Kite Connect |
 | --- | --- | --- |

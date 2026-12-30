@@ -1,14 +1,15 @@
 # Limits the order manager must respect. Not used until an order manager exists.
 - {id: orders_per_second, key: exchange, value: "10", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
-   source: "https://kite.trade/docs/connect/v3/exceptions/"}
-- {id: orders_per_minute, key: kite, value: "400", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
-   source: "https://support.zerodha.com/category/trading-and-markets/kite-web-and-mobile/holdings/articles/order-rate-limits-on-kite"}
-- {id: orders_per_day, key: kite, value: "5000", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
-   source: "https://support.zerodha.com/category/trading-and-markets/kite-web-and-mobile/holdings/articles/order-rate-limits-on-kite"}
-- {id: modifications_per_order, key: kite, value: "25", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
-   source: "https://support.zerodha.com/category/trading-and-markets/kite-web-and-mobile/holdings/articles/order-rate-limits-on-kite"}
-- {id: ip_changes_per_week, key: kite, value: "1", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
-   source: "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/kite-connect-api-faqs"}
+   source: "https://www.angelone.in/news/market-updates/what-s-changing-in-angel-one-s-smartapi-access-from-april-1-2026"}
+# At Angel One, placing, modifying and cancelling count together. No daily or per-order modification limit was found.
+- {id: orders_per_second, key: angel_one, value: "9", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://smartapi.angelbroking.com/smartapi/forum/topic/5254/important-updates-to-smartapi-in-compliance-with-sebi-guidelines/36"}
+- {id: orders_per_minute, key: angel_one, value: "500", basis: trade_date, from: 2026-04-01, status: secondary, checked: 2026-12-31,
+   source: "https://knowyourbrokerage.in/angel-one/algo-trading"}
+- {id: orders_per_hour, key: angel_one, value: "1000", basis: trade_date, from: 2026-04-01, status: secondary, checked: 2026-12-31,
+   source: "https://knowyourbrokerage.in/angel-one/algo-trading"}
+- {id: ip_changes_per_week, key: angel_one, value: "1", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://www.angelone.in/news/market-updates/what-s-changing-in-angel-one-s-smartapi-access-from-april-1-2026"}
 - {id: requests_per_30_minutes, key: upstox, value: "2000", basis: trade_date, from: 2026-12-30, status: verified, checked: 2026-12-31,
    source: "https://upstox.com/developer/api-documentation/rate-limiting/"}
 - {id: instruments_per_quote, key: upstox, value: "500", basis: trade_date, from: 2026-12-30, status: verified, checked: 2026-12-31,

@@ -47,6 +47,11 @@ def option_fill(
     )
 
 
-def option_exercise(rules: RuleBook, on: date, intrinsic: int) -> Costs:
-    """Tax when a bought option is exercised at settlement."""
-    return Costs(stt=round_paise(intrinsic * rules.decimal("stt_exercise_intrinsic", KEY, on)))
+def option_settlement(rules: RuleBook, on: date, side: Side, intrinsic: int) -> Costs:
+    """Charges on one leg held to expiry. Only a bought option that is exercised is taxed."""
+    brokerage = rules.decimal("settlement_brokerage_rupees", KEY, on) * 100
+    return Costs(
+        brokerage=round_paise(brokerage),
+        stt=round_paise(intrinsic * rules.decimal("stt_exercise_intrinsic", KEY, on)) if side == "BUY" else 0,
+        gst=round_paise(brokerage * rules.decimal("gst", KEY, on)),
+    )

@@ -3,7 +3,7 @@
 Research and shadow trading for NIFTY and SENSEX index options, inside strict risk limits.
 
 **Nothing here can send a real order.** The shadow run trades in simulation on live quotes, fills at the real
-bid and ask plus slippage, charges every cost, and reports the net result. The first strategy has not passed
+bid and ask plus slippage, charges every cost at Angel One's rates, and reports the net result. The first strategy has not passed
 validation, so its results test the system and say nothing yet about future profit.
 
 ## See it work now, on invented prices
@@ -18,7 +18,8 @@ uv run mralgox demo
 
 ## Run it on live prices
 
-1. Get an Upstox account and open its Developer Apps page. On the Analytics tab, choose **Generate Token**.
+1. Get an Upstox account, used only for prices, and open its Developer Apps page. An Angel One account cannot supply
+   them yet; [this is why](docs/decisions/0008-angel-one-for-orders.md). On the Analytics tab, choose **Generate Token**.
    The token is free, lasts a year and is read-only.
 2. In `server`, copy `.env.example` to `.env`. Fill in your risk capital and the token. Never share this file.
 3. Check the setup: `uv run mralgox check`
