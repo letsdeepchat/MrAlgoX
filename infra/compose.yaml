@@ -1,0 +1,13 @@
+# Shadow run only: no ports are published and nothing here can place an order.
+services:
+  shadow:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    env_file: ../server/.env
+    volumes:
+      - ../data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

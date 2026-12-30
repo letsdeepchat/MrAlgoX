@@ -1,0 +1,38 @@
+# secrets and account data never enter the repository
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+secrets/
+google-services.json
+
+# market data and models stay out
+/data/
+/server/data/
+*.parquet
+*.duckdb
+mlruns/
+
+# builds
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.kotlin/
+.idea/
+*.iml
+.cxx/
+captures/
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+.DS_Store

@@ -1,0 +1,12 @@
+# Risk limits. Percentages are fractions of risk capital unless the id says otherwise.
+- {id: max_loss_per_trade, key: risk_capital, value: "0.01", basis: trade_date, from: 2026-12-30, status: owner, checked: 2026-12-31, source: "account holder, 2026-12-31"}
+- {id: daily_loss_limit, key: risk_capital, value: "0.02", basis: trade_date, from: 2026-12-30, status: owner, checked: 2026-12-31, source: "account holder, 2026-12-31"}
+- {id: max_open_structures, key: account, value: "2", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: max_lots_per_structure, key: account, value: "1", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: max_margin_share, key: available, value: "0.50", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: scenario_spot_shift, key: account, value: "0.05", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: scenario_iv_shift, key: account, value: "0.30", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: max_quote_age_seconds, key: account, value: "3", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: max_leg_spread, key: of_mid, value: "0.05", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: event_window_minutes, key: account, value: "30", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}
+- {id: last_expiry_day_entry, key: account, value: "14:30", basis: trade_date, from: 2026-12-30, status: placeholder, checked: 2026-12-31, source: "master prompt, section 8"}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MrAlgoX LIVE</string>
+    <string name="mode_label">Live build: trading is off</string>
+    <color name="launcher_background">#8A5100</color>
+</resources>

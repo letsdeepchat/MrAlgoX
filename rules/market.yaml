@@ -1,0 +1,25 @@
+# Contract terms and session times.
+- {id: lot_size, key: NIFTY, value: "65", basis: expiry_date, from: 2026-01-01, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/marketintel/bulletin/429705/revision-in-lot-size-of-index-derivative-contracts-from-december-30-2025"}
+- {id: lot_size, key: SENSEX, value: "20", basis: expiry_date, from: 2026-01-01, to: 2026-12-31, status: verified, checked: 2026-12-31,
+   source: "https://fyers.in/notice-board/revision-in-market-lot-sizes-for-stock-and-index-derivative-contracts-on-nse-and-bse"}
+- {id: lot_size, key: SENSEX, value: "25", basis: expiry_date, from: 2027-01-01, status: verified, checked: 2026-12-31,
+   source: "https://fyers.in/notice-board/revision-in-market-lot-sizes-for-stock-and-index-derivative-contracts-on-nse-and-bse"}
+
+- {id: session_open, key: index_options, value: "09:15", basis: trade_date, from: 2026-12-07, status: verified, checked: 2026-12-31,
+   source: "https://nsearchives.nseindia.com/web/mediaattachment/2026-11/FAQs_for_CM_and_FO_FOR_CAS_2.0_20261109152618.pdf"}
+- {id: session_close, key: index_options, value: "15:45", basis: trade_date, from: 2026-12-07, status: verified, checked: 2026-12-31,
+   source: "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf"}
+- {id: session_close, key: index_options_expiring, value: "15:30", basis: trade_date, from: 2026-12-07, status: verified, checked: 2026-12-31,
+   source: "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf"}
+# Expiring index contracts settle on constituent VWAP over this window.
+- {id: settlement_window, key: index_options, value: ["15:00", "15:30"], basis: trade_date, from: 2026-12-07, status: verified, checked: 2026-12-31,
+   source: "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf"}
+
+# Weekday holidays, NSE circular 179/2026. BSE's own list has not been checked yet.
+- {id: trading_holidays, key: "2027", basis: trade_date, from: 2027-01-01, to: 2027-12-31, status: verified, checked: 2026-12-31,
+   value: ["2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14", "2027-04-15", "2027-04-19", "2027-05-17", "2027-06-16", "2027-10-29"],
+   source: "https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf"}
+# Only the days left in 2026 when this file was written, none of them a holiday.
+- {id: trading_holidays, key: "2026", basis: trade_date, from: 2026-12-30, to: 2026-12-31, status: verified, checked: 2026-12-31,
+   value: [], source: "https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf"}

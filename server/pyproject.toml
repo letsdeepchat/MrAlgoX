@@ -1,0 +1,51 @@
+[project]
+name = "mralgox"
+version = "0.0.1"
+description = "Shadow trading of index options on live quotes, with every cost and a risk gate"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28,<1",
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.12,<3",
+    "pyyaml>=6.0,<7",
+]
+
+[project.scripts]
+mralgox = "mralgox.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.150",
+    "mypy>=1.19",
+    "pip-audit>=2.9",
+    "pytest>=9",
+    "ruff>=0.14",
+    "types-pyyaml",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mralgox"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DTZ", "S", "RUF", "SIM"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # the rupee and minus signs are deliberate
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S311"]
+"mralgox/report.py" = ["E501"]  # one HTML template
+
+[tool.mypy]
+strict = true
+packages = ["mralgox"]

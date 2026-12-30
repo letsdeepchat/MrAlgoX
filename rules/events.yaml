@@ -1,0 +1,7 @@
+# Scheduled events that block new entries. Outside covers_from..covers_to every entry is blocked,
+# because an unknown calendar is not an empty one.
+covers_from: 2026-12-30
+covers_to: 2027-03-31
+events:
+  - {at: "2027-02-01T11:00+05:30", name: "Union Budget", status: secondary, source: "https://www.arthneeti.com/budget-2027"}
+  - {at: "2027-02-05T10:00+05:30", name: "RBI policy decision", status: verified, source: "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=62422"}

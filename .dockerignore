@@ -1,0 +1,7 @@
+**
+!server/pyproject.toml
+!server/uv.lock
+!server/mralgox/**
+!rules/**
+!research/registry/**
+**/__pycache__

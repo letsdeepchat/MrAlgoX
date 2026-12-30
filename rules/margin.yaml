@@ -1,0 +1,5 @@
+# Used for the margin estimate in shadow mode. A live entry needs the broker's own basket margin.
+- {id: exposure_margin, key: index_options_short, value: "0.02", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://support.zerodha.com/category/trading-and-markets/general-kite/funds/articles/what-is-span-and-exposure-margin"}
+- {id: expiry_day_extra_margin, key: index_options_short, value: "0.02", basis: trade_date, from: 2024-11-20, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/z-connect/business-updates/sebis-new-rules-for-index-derivatives-heres-whats-changing"}

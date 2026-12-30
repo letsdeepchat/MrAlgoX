@@ -1,0 +1,32 @@
+# Logged before the first run. The shadow engine reads its parameters from this file.
+id: H001
+name: Weekly iron condor outside the implied range
+logged: 2026-12-31
+status: unvalidated
+hypothesis: >
+  Index options price a wider range to weekly expiry than the index usually covers, by more than the
+  cost of trading four legs both ways. Selling a call spread and a put spread outside the
+  straddle-implied range therefore has a positive net result.
+why_it_may_fail: >
+  The premium may only pay for rare large moves. Four legs in and out cost a large share of the credit
+  at one lot. Exits at the ask on expiry day can cost more than modelled.
+features: [implied forward from put-call parity, at-the-money straddle mid]
+target: net profit or loss per structure after every cost
+baseline: no trade
+costs: every dated charge in rules/costs.yaml, fills at bid and ask plus slippage
+pass_mark: section 7 of the master prompt, unchanged
+variants_tried: 1
+parameters:
+  first_entry: "09:45"
+  max_sessions_to_expiry: 5
+  short_distance: "1.0"            # short strikes sit this many straddles from the forward
+  max_width: {NIFTY: 200, SENSEX: 700}
+  min_net_credit_share: "0.10"     # net credit after costs, as a share of maximum loss
+  limit_room: "0.03"               # how far past the touch an entry may trade, as a share of its price
+  min_limit_ticks: 2               # and never less than this
+  slippage_ticks: 1                # added against us on every fill
+  leg_timeout_seconds: 15
+  max_attempts_per_day: 3          # entries that did not fill; one filled entry ends the day for that index
+  retry_minutes: 15
+  take_profit: "0.5"               # close at this share of the credit received
+  stop_loss: "1.5"                 # close at a loss of this multiple of the credit received

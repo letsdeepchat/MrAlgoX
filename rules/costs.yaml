@@ -1,0 +1,20 @@
+# Charges on index options. Rates are fractions, not percentages.
+- {id: brokerage_per_order_rupees, key: index_options, value: "20", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/charges/"}
+- {id: stt_sell_premium, key: index_options, value: "0.0015", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://support.zerodha.com/category/account-opening/resident-individual/ri-charges/articles/how-is-the-securities-transaction-tax-stt-calculated"}
+- {id: stt_exercise_intrinsic, key: index_options, value: "0.0015", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://support.zerodha.com/category/account-opening/resident-individual/ri-charges/articles/how-is-the-securities-transaction-tax-stt-calculated"}
+# The start date of the NSE rate is not known, so it applies only from the day it was read.
+- {id: exchange_charge_premium, key: NSE, value: "0.0003553", basis: trade_date, from: 2026-12-30, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/charges/"}
+- {id: exchange_charge_premium, key: BSE, value: "0.000325", basis: trade_date, from: 2026-12-30, to: 2026-12-31, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/marketintel/bulletin/465704/revision-in-bse-transaction-charges-from-january-1-2027"}
+- {id: exchange_charge_premium, key: BSE, value: "0.000355", basis: trade_date, from: 2027-01-01, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/marketintel/bulletin/465704/revision-in-bse-transaction-charges-from-january-1-2027"}
+- {id: sebi_fee, key: index_options, value: "0.000001", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/charges/"}
+- {id: stamp_duty_buy, key: index_options, value: "0.00003", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/charges/"}
+- {id: gst, key: index_options, value: "0.18", basis: trade_date, from: 2026-04-01, status: verified, checked: 2026-12-31,
+   source: "https://zerodha.com/charges/"}
