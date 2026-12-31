@@ -12,5 +12,6 @@ ENV PYTHONPATH=/app/server MRALGOX_DATA_DIR=/data
 RUN useradd --uid 10001 mralgox && mkdir /data && chown mralgox /data
 USER mralgox
 VOLUME /data
-ENTRYPOINT ["uv", "run", "--no-sync", "python", "-m", "mralgox.cli"]
+# Not `uv run`: it needs a writable cache, and this container runs read-only.
+ENTRYPOINT ["/app/server/.venv/bin/python", "-m", "mralgox.cli"]
 CMD ["shadow"]

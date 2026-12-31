@@ -16,7 +16,7 @@ Last updated 2026-12-31.
 
 - **Upstox with a real token.** The client follows the documentation and is tested against invented answers. The SENSEX key
   `BSE_INDEX|SENSEX` is not confirmed by the pages read. `mralgox check` tests both indices.
-- The Docker image, unless CI shows it built.
+- The Docker image on a real server. CI builds it and runs the demo inside it.
 - The app on a real phone.
 
 ## Waiting on the account holder
